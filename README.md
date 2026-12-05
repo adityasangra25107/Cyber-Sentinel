@@ -60,10 +60,3 @@ Everyday users regularly open unknown attachments, download shared files, connec
 * **Security & Analysis:** `hashlib` (SHA-256), MIME/Magic-Byte Inspection, Heuristic Rules, Optional ClamAV Integration
 
 ---
-
-## 🚀 Getting Started (Local Setup)
-
-### 1. Clone the Repository
-```bash
-git clone [https://github.com/adityasangra25107/Cyber-Sentinel.git](https://github.com/adityasangra25107/Cyber-Sentinel.git)
-cd Cyber-Sentinel
