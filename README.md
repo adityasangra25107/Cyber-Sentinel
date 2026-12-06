@@ -4,7 +4,7 @@
 > *"Scan First. Stay Safe."*
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-CyberSentinel-00d4ff?style=for-the-badge)](https://cyber-sentinel-120.preview.emergentagent.com/)
-[![Course](https://img.shields.io/badge/Course-MDC--CS--301%20%7C%20MDC--AI--301-7c3aed?style=for-the-badge)](#)
+[![Course](https://img.shields.io/badge/Course-MDC--CS--301%20%7C%20MDC](#)
 [![Team](https://img.shields.io/badge/Team-CyberNova-0f172a?style=for-the-badge)](#team-cybernova)
 
 ---
