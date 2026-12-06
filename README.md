@@ -1,10 +1,11 @@
+```markdown
 # 🛡️ CyberSentinel
 
 **A Pre-Interaction Cybersecurity Risk Assessment Dashboard & Secure File Gateway**  
 > *"Scan First. Stay Safe."*
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-CyberSentinel-00d4ff?style=for-the-badge)](https://cyber-sentinel-120.preview.emergentagent.com/)
-[![Course](https://img.shields.io/badge/Course-MDC--CS--301%20%7C%20MDC](#)
+[![Course](https://img.shields.io/badge/Course-MDC--CS--301-7c3aed?style=for-the-badge)](#)
 [![Team](https://img.shields.io/badge/Team-CyberNova-0f172a?style=for-the-badge)](#team-cybernova)
 
 ---
@@ -60,3 +61,5 @@ Everyday users regularly open unknown attachments, download shared files, connec
 * **Security & Analysis:** `hashlib` (SHA-256), MIME/Magic-Byte Inspection, Heuristic Rules, Optional ClamAV Integration
 
 ---
+/adityasangra25107/Cyber-Sentinel.git](https://github.com/adityasangra25107/Cyber-Sentinel.git)
+cd Cyber-Sentinel
