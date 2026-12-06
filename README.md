@@ -1,4 +1,3 @@
-```markdown
 # 🛡️ CyberSentinel
 
 **A Pre-Interaction Cybersecurity Risk Assessment Dashboard & Secure File Gateway**  
