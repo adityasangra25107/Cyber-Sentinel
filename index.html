@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBERSENTINEL — Scan First. Stay Safe.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#dashboard" class="brand" data-nav="dashboard">
+        <div class="brand-icon">
+          <i data-lucide="shield"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">CYBER<span class="accent">SENTINEL</span></span>
+          <span class="brand-sub">SCAN FIRST. STAY SAFE.</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-tab="dashboard"><i data-lucide="layout-grid"></i> Dashboard</button>
+        <button class="nav-btn" data-tab="files"><i data-lucide="file-search"></i> Files</button>
+        <button class="nav-btn" data-tab="wifi"><i data-lucide="wifi"></i> Wi-Fi</button>
+        <button class="nav-btn" data-tab="websites"><i data-lucide="globe"></i> Websites</button>
+        <button class="nav-btn" data-tab="qr"><i data-lucide="qr-code"></i> QR</button>
+        <button class="nav-btn" data-tab="gateway"><i data-lucide="shield-check"></i> Secure Gateway</button>
+        <button class="nav-btn" data-tab="reports"><i data-lucide="file-text"></i> Reports</button>
+        <button class="nav-btn" data-tab="about"><i data-lucide="info"></i> About</button>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <div class="backend-pill" id="backendStatusBadge" title="API Connection Status">
+        <span class="status-dot offline" id="backendDot"></span>
+        <span id="backendStatusText">Connecting...</span>
+      </div>
+      <div class="demo-toggle-wrap" title="Toggle Demo Data">
+        <span class="demo-label">DEMO</span>
+        <label class="switch">
+          <input type="checkbox" id="demoToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <button class="avatar-btn" id="openAccountBtn" title="Account Settings">
+        <i data-lucide="user"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="container">
+
+    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            <i data-lucide="radio"></i> PRE-INTERACTION RISK ASSESSMENT
+          </div>
+          <h1 class="hero-title">CYBER<span class="accent">SENTINEL</span></h1>
+          <p class="hero-desc">
+            Scan files, networks, URLs and QR codes <span class="accent-text">before</span> you interact with them.
+            Transparent risk scores, findings and safety guidance — no execution, no exposure.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-goto="files"><i data-lucide="file-search"></i> Scan File</button>
+            <button class="btn btn-outline" data-goto="wifi"><i data-lucide="wifi"></i> Scan Wi-Fi</button>
+            <button class="btn btn-outline" data-goto="websites"><i data-lucide="globe"></i> Scan Website</button>
+            <button class="btn btn-outline" data-goto="qr"><i data-lucide="qr-code"></i> Scan QR</button>
+          </div>
+        </div>
+
+        <div class="hero-score-box">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 180 180">
+              <circle class="gauge-bg" cx="90" cy="90" r="74" />
+              <circle class="gauge-progress" id="dashboardGauge" cx="90" cy="90" r="74" />
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-number" id="dashboardScoreNum">71</span>
+              <span class="gauge-label">SECURITY SCORE</span>
+            </div>
+          </div>
+          <div class="gauge-sub" id="dashboardScansCount">BASED ON 48 SCANS</div>
+        </div>
+      </div>
+
+      <!-- 4 Quick Scanner Cards -->
+      <div class="scanner-grid">
+        <div class="tool-card gradient-cyan" data-goto="files">
+          <div class="tool-icon"><i data-lucide="file-search"></i></div>
+          <h3>File Scanner</h3>
+          <p>Analyze suspicious files without executing them.</p>
+          <span class="launch-link">Launch <i data-lucide="arrow-right"></i></span>
+        </div>
+
+        <div class="tool-card gradient-purple" data-goto="wifi">
+          <div class="tool-icon"><i data-lucide="wifi"></i></div>
+          <h3>Wi-Fi Scanner</h3>
+          <p>Assess network security characteristics.</p>
+          <span class="launch-link">Launch <i data-lucide="arrow-right"></i></span>
+        </div>
+
+        <div class="tool-card gradient-teal" data-goto="websites">
+          <div class="tool-icon"><i data-lucide="globe"></i></div>
+          <h3>Website Scanner</h3>
+          <p>Analyze a URL before you visit it.</p>
+          <span class="launch-link">Launch <i data-lucide="arrow-right"></i></span>
+        </div>
+
+        <div class="tool-card gradient-violet" data-goto="qr">
+          <div class="tool-icon"><i data-lucide="qr-code"></i></div>
+          <h3>QR Detector</h3>
+          <p>Decode a QR image and analyze its payload safely.</p>
+          <span class="launch-link">Launch <i data-lucide="arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Risk Distribution + Recent Scans -->
+      <div class="split-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Risk Distribution</h2>
+          </div>
+          <div class="donut-container">
+            <svg viewBox="0 0 200 200" class="donut-svg" id="riskDonutSvg"></svg>
+          </div>
+          <div class="donut-legend" id="riskDonutLegend"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Recent Scans</h2>
+            <button class="text-link" data-goto="reports">VIEW ALL <i data-lucide="arrow-right"></i></button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>TARGET</th>
+                  <th>TYPE</th>
+                  <th>SCORE</th>
+                  <th>RISK</th>
+                  <th>TIME</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardRecentTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secure Gateway Overview Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="title-with-icon">
+            <i data-lucide="shield" class="accent-icon"></i>
+            <h2>Secure Gateway</h2>
+          </div>
+          <button class="text-link" data-goto="gateway">OPEN GATEWAY <i data-lucide="arrow-right"></i></button>
+        </div>
+
+        <div class="stat-cards-row">
+          <div class="mini-stat">
+            <i data-lucide="send" class="cyan-text"></i>
+            <div class="mini-val" id="gwStatTotal">16</div>
+            <div class="mini-lbl">SECURE TRANSFERS</div>
+          </div>
+          <div class="mini-stat">
+            <i data-lucide="scan" class="cyan-text"></i>
+            <div class="mini-val" id="gwStatScanned">15</div>
+            <div class="mini-lbl">FILES SCANNED</div>
+          </div>
+          <div class="mini-stat">
+            <i data-lucide="shield-check" class="green-text"></i>
+            <div class="mini-val" id="gwStatSafe">11</div>
+            <div class="mini-lbl">SAFE</div>
+          </div>
+          <div class="mini-stat">
+            <i data-lucide="alert-triangle" class="amber-text"></i>
+            <div class="mini-val" id="gwStatSuspicious">1</div>
+            <div class="mini-lbl">SUSPICIOUS</div>
+          </div>
+          <div class="mini-stat">
+            <i data-lucide="shield-x" class="red-text"></i>
+            <div class="mini-val" id="gwStatDangerous">4</div>
+            <div class="mini-lbl">DANGEROUS</div>
+          </div>
+          <div class="mini-stat">
+            <i data-lucide="ban" class="purple-text"></i>
+            <div class="mini-val" id="gwStatBlocked">5</div>
+            <div class="mini-lbl">FILES BLOCKED</div>
+          </div>
+        </div>
+
+        <div class="gateway-bottom-grid">
+          <div class="chart-box">
+            <div class="sub-label">ACTIVITY &bull; LAST 7 DAYS</div>
+            <div class="bar-chart">
+              <div class="y-axis">
+                <span>16</span><span>12</span><span>8</span><span>4</span><span>0</span>
+              </div>
+              <div class="bars-area">
+                <div class="bar-col"><span>Sun</span></div>
+                <div class="bar-col"><span>Mon</span></div>
+                <div class="bar-col"><span>Tue</span></div>
+                <div class="bar-col"><span>Wed</span></div>
+                <div class="bar-col"><span>Thu</span></div>
+                <div class="bar-col"><span>Fri</span></div>
+                <div class="bar-col active-day">
+                  <div class="stacked-bar" title="11 Safe, 1 Suspicious, 4 Dangerous">
+                    <div class="seg-red" style="height: 25%"></div>
+                    <div class="seg-amber" style="height: 7%"></div>
+                    <div class="seg-green" style="height: 68%"></div>
+                  </div>
+                  <span>Sat</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="recent-transfers-box">
+            <div class="sub-label">RECENT TRANSFERS</div>
+            <div class="transfer-list" id="dashboardTransfersList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Recommendations -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Security Recommendations</h2>
+        </div>
+        <div class="rec-list">
+          <div class="rec-item"><i data-lucide="check-circle-2"></i> Never open attachments from unknown senders — scan them first.</div>
+          <div class="rec-item"><i data-lucide="check-circle-2"></i> Verify URLs carefully — watch for lookalike domains and shorteners.</div>
+          <div class="rec-item"><i data-lucide="check-circle-2"></i> Use unique passwords and enable multi-factor authentication.</div>
+          <div class="rec-item"><i data-lucide="check-circle-2"></i> Prefer HTTPS websites and avoid entering credentials on public Wi-Fi.</div>
+          <div class="rec-item"><i data-lucide="check-circle-2"></i> Keep your operating system, browser and antivirus up to date.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FILE SCANNER VIEW ==================== -->
+    <section id="view-files" class="view">
+      <div class="page-header">
+        <div class="page-icon cyan"><i data-lucide="file-search"></i></div>
+        <div>
+          <h1>File Scanner</h1>
+          <p>Upload any file — backend computes SHA-256/MD5 hashes, Shannon entropy, and runs static heuristics.</p>
+        </div>
+      </div>
+
+      <div class="upload-dropzone" id="fileDropzone">
+        <input type="file" id="fileInput" hidden />
+        <div class="drop-icon"><i data-lucide="upload"></i></div>
+        <h3>Drop a file or click to upload</h3>
+        <p>Max size 20 MB &bull; static analysis only, no execution</p>
+      </div>
+
+      <div id="fileScanResult" class="result-container hidden"></div>
+    </section>
+
+    <!-- ==================== 3. WI-FI SCANNER VIEW ==================== -->
+    <section id="view-wifi" class="view">
+      <div class="page-header">
+        <div class="page-icon purple"><i data-lucide="wifi"></i></div>
+        <div>
+          <h1>Wi-Fi Scanner</h1>
+          <p>Assess the risk profile of a wireless network based on its security parameters.</p>
+        </div>
+      </div>
+
+      <div class="panel form-panel">
+        <div class="form-group">
+          <label class="field-label">SSID (NETWORK NAME)</label>
+          <input type="text" id="wifiSsid" class="text-input" placeholder="e.g. Campus_WiFi" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="field-label">SECURITY TYPE</label>
+            <select id="wifiSecurity" class="select-input">
+              <option value="WPA3">WPA3</option>
+              <option value="WPA2" selected>WPA2</option>
+              <option value="WPA">WPA (Legacy)</option>
+              <option value="WEP">WEP (Weak / Broken)</option>
+              <option value="OPEN">Open / Unencrypted</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="field-label">DNS STATUS</label>
+            <select id="wifiDns" class="select-input">
+              <option value="Normal" selected>Normal</option>
+              <option value="Encrypted (DoH/DoT)">Encrypted (DoH/DoT)</option>
+              <option value="Custom / ISP">Custom / ISP</option>
+              <option value="Hijacked / Suspicious">Hijacked / Suspicious</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="toggle-card">
+            <span>Public / shared network?</span>
+            <label class="switch">
+              <input type="checkbox" id="wifiPublic">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-card">
+            <span>Password protected?</span>
+            <label class="switch">
+              <input type="checkbox" id="wifiPassword" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="toggle-card">
+            <span>HTTPS-only browsing enabled?</span>
+            <label class="switch">
+              <input type="checkbox" id="wifiHttps" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button class="btn btn-primary" id="assessWifiBtn"><i data-lucide="wifi"></i> Assess Network</button>
+          <span class="disclaimer-inline">Disclaimer: This assessment provides a risk indication and does not guarantee network safety.</span>
+        </div>
+      </div>
+
+      <div id="wifiScanResult" class="result-container hidden"></div>
+    </section>
+
+    <!-- ==================== 4. WEBSITE SCANNER VIEW ==================== -->
+    <section id="view-websites" class="view">
+      <div class="page-header">
+        <div class="page-icon teal"><i data-lucide="globe"></i></div>
+        <div>
+          <h1>Website Scanner</h1>
+          <p>Analyze a URL before visiting. Your browser is never navigated to the target.</p>
+        </div>
+      </div>
+
+      <div class="panel url-bar-panel">
+        <div class="url-input-wrap">
+          <i data-lucide="search"></i>
+          <input type="text" id="urlInput" placeholder="https://example.com" />
+        </div>
+        <button class="btn btn-primary" id="analyzeUrlBtn"><i data-lucide="globe"></i> Analyze URL</button>
+      </div>
+
+      <div id="urlScanResult" class="result-container hidden"></div>
+    </section>
+
+    <!-- ==================== 5. QR DETECTOR VIEW ==================== -->
+    <section id="view-qr" class="view">
+      <div class="page-header">
+        <div class="page-icon violet"><i data-lucide="qr-code"></i></div>
+        <div>
+          <h1>QR Code Detector</h1>
+          <p>Upload a QR image — we decode it and analyze the payload (URL or text) before you open it on your phone.</p>
+        </div>
+      </div>
+
+      <div class="upload-dropzone" id="qrDropzone">
+        <input type="file" id="qrInput" accept="image/png, image/jpeg, image/webp" hidden />
+        <div class="drop-icon"><i data-lucide="qr-code"></i></div>
+        <h3>Drop a QR image or click to upload</h3>
+        <p>Supports PNG / JPG / WEBP &bull; max 20 MB. Nothing is opened automatically.</p>
+      </div>
+      <canvas id="qrCanvas" hidden></canvas>
+      <div id="qrScanResult" class="result-container hidden"></div>
+    </section>
+
+    <!-- ==================== 6. SECURE GATEWAY VIEW ==================== -->
+    <section id="view-gateway" class="view">
+      <div class="gateway-hero-header">
+        <div class="pill-badge small"><i data-lucide="shield-check"></i> PRE-DELIVERY FILE SECURITY</div>
+        <h1>Secure Gateway</h1>
+        <p class="subtitle">Files are held in a private backend quarantine and scanned automatically. Recipients can download only after the file is cleared as <strong>SAFE</strong>.</p>
+        <div class="gateway-badges">
+          <span class="meta-pill"><i data-lucide="check-circle"></i> ClamAV signatures + heuristics</span>
+          <span class="meta-pill"><i data-lucide="clock"></i> retention 7 days</span>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-gwtab="send"><i data-lucide="send"></i> Send</button>
+        <button class="sub-tab" data-gwtab="mytransfers"><i data-lucide="folder-lock"></i> My transfers</button>
+        <button class="sub-tab" data-gwtab="receive"><i data-lucide="download"></i> Receive</button>
+      </div>
+
+      <!-- TAB: SEND -->
+      <div id="gw-send" class="gw-tab-panel active">
+        <div class="gateway-send-grid">
+          <div class="gateway-send-main">
+            <div class="upload-dropzone compact" id="gwDropzone">
+              <input type="file" id="gwFileInput" hidden />
+              <div class="drop-icon"><i data-lucide="upload"></i></div>
+              <h3 id="gwSelectedFileName">Drop a file or click to choose</h3>
+              <p>Stored in private quarantine &bull; never executed &bull; auto-purged after 7 days</p>
+            </div>
+
+            <div class="test-samples-row">
+              <span class="sample-label"><i data-lucide="flask-conical"></i> TEST SAMPLES</span>
+              <button class="sample-chip" data-sample="harmless">Harmless text file</button>
+              <button class="sample-chip" data-sample="macro">Simulated macro indicators</button>
+              <button class="sample-chip" data-sample="eicar">EICAR antivirus test file</button>
+            </div>
+
+            <div class="panel form-panel">
+              <div class="form-group">
+                <label class="field-label">RECIPIENT EMAIL OR IDENTIFIER</label>
+                <input type="text" id="gwRecipient" class="text-input" placeholder="friend@college.edu or +91 98XXXXXX" />
+              </div>
+              <div class="form-footer space-between">
+                <button class="btn btn-primary" id="generateTransferBtn"><i data-lucide="shield-check"></i> Generate Secure Transfer</button>
+                <span class="max-size-tag">MAX FILE SIZE <strong>25 MB</strong></span>
+              </div>
+            </div>
+
+            <div id="gwCreatedBanner" class="result-container hidden"></div>
+          </div>
+
+          <div class="gateway-sidebar">
+            <div class="panel">
+              <h3><i data-lucide="message-square" class="green-text"></i> WhatsApp workflow</h3>
+              <ol class="numbered-steps">
+                <li>Upload the file here instead of attaching it directly in WhatsApp.</li>
+                <li>Tap <strong>Share secure link on WhatsApp</strong> on the transfer.</li>
+                <li>Your contact opens the link, reads the scan report, and downloads only if the file is <strong>SAFE</strong>.</li>
+              </ol>
+              <p class="muted-note">CyberSentinel cannot intercept WhatsApp messages or block files sent directly inside WhatsApp. Protection applies only to files sent through this gateway.</p>
+            </div>
+
+            <div class="panel">
+              <p class="muted-note">Received an attachment directly on WhatsApp? Save it and scan it before opening:</p>
+              <button class="btn btn-outline full-width" data-goto="files"><i data-lucide="file-search"></i> Scan a received WhatsApp attachment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: MY TRANSFERS -->
+      <div id="gw-mytransfers" class="gw-tab-panel hidden">
+        <div class="panel" id="myTransfersContainer">
+          <div class="empty-state">
+            <i data-lucide="inbox"></i>
+            <p>No transfers yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: RECEIVE -->
+      <div id="gw-receive" class="gw-tab-panel hidden">
+        <div class="panel receive-panel">
+          <h3><i data-lucide="download" class="cyan-text"></i> Open a secure transfer</h3>
+          <div class="form-group">
+            <label class="field-label">SECURE LINK</label>
+            <input type="text" id="receiveLinkInput" class="text-input" placeholder="Paste the link you received" />
+          </div>
+          <div class="divider-label">OR ENTER MANUALLY</div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="field-label">TRANSFER ID</label>
+              <input type="text" id="receiveIdInput" class="text-input" placeholder="e.g. 7i-u91a2" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">ACCESS CODE</label>
+              <input type="text" id="receiveCodeInput" class="text-input" placeholder="e.g. CS-7102" />
+            </div>
+          </div>
+          <button class="btn btn-primary" id="viewTransferBtn">View transfer <i data-lucide="arrow-right"></i></button>
+          <div id="receiveResultBox" class="result-container hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. REPORTS VIEW ==================== -->
+    <section id="view-reports" class="view">
+      <div class="page-header">
+        <div class="page-icon cyan"><i data-lucide="file-text"></i></div>
+        <div>
+          <h1>Risk Reports</h1>
+          <p>All previous scans across files, networks and URLs.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="reportSearch" placeholder="Search by target..." />
+        </div>
+        <select id="reportTypeFilter" class="select-input compact-select">
+          <option value="ALL">All Types</option>
+          <option value="FILE">File</option>
+          <option value="WIFI">Wi-Fi</option>
+          <option value="URL">Website</option>
+          <option value="QR">QR Code</option>
+        </select>
+        <select id="reportRiskFilter" class="select-input compact-select">
+          <option value="ALL">All Risks</option>
+          <option value="LOW RISK">Low Risk</option>
+          <option value="LOW-MODERATE">Low-Moderate</option>
+          <option value="MODERATE">Moderate</option>
+          <option value="HIGH">High</option>
+          <option value="CRITICAL">Critical</option>
+        </select>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>DATE</th>
+                <th>TYPE</th>
+                <th>TARGET</th>
+                <th>SCORE</th>
+                <th>CLASSIFICATION</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. ABOUT VIEW ==================== -->
+    <section id="view-about" class="view">
+      <div class="about-hero">
+        <div class="about-shield"><i data-lucide="shield"></i></div>
+        <h1>CYBER<span class="accent">SENTINEL</span></h1>
+        <p class="about-tagline">Pre-Interaction Cybersecurity Risk Assessment</p>
+        <span class="about-sub">SCAN FIRST. STAY SAFE.</span>
+      </div>
+
+      <div class="panel about-intro">
+        <p>CyberSentinel is a student cybersecurity project designed to help users assess potential risks associated with files, Wi-Fi networks, and websites before interacting with them. Each scan produces a transparent risk score, a classification, contextual findings and actionable recommendations.</p>
+        <p class="muted-note">CyberSentinel does not guarantee complete security. It provides a preliminary risk assessment based on available indicators.</p>
+      </div>
+
+      <div class="about-grid-2">
+        <div class="panel feature-box">
+          <i data-lucide="file-search" class="cyan-text"></i>
+          <h3>File Scanner</h3>
+          <p>SHA-256 hash + static heuristics — files are never executed.</p>
+        </div>
+        <div class="panel feature-box">
+          <i data-lucide="wifi" class="purple-text"></i>
+          <h3>Wi-Fi Scanner</h3>
+          <p>Assess encryption, exposure and DNS integrity of a wireless network.</p>
+        </div>
+        <div class="panel feature-box">
+          <i data-lucide="globe" class="teal-text"></i>
+          <h3>Website Scanner</h3>
+          <p>URL structural analysis, HTTPS, punycode &amp; shortener checks.</p>
+        </div>
+        <div class="panel feature-box">
+          <i data-lucide="file-text" class="cyan-text"></i>
+          <h3>Risk Reports</h3>
+          <p>Historical scan records with filters, detail view and print/export.</p>
+        </div>
+      </div>
+
+      <div class="panel built-by-card">
+        <span class="mini-lbl">BUILT BY</span>
+        <h2>TEAM CYBERNOVA</h2>
+        <span class="about-sub">SCAN FIRST. STAY SAFE.</span>
+      </div>
+
+      <div class="panel disclaimer-card">
+        <div class="disclaimer-title"><i data-lucide="alert-triangle" class="amber-text"></i> Legal &amp; Security Disclaimer</div>
+        <p>CyberSentinel provides preliminary risk indications only. No security tool can guarantee complete safety or prevent every attack. Always follow your organization's security policies and consult a cybersecurity professional for critical decisions.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== REPORT DETAIL MODAL ==================== -->
+  <div id="reportModal" class="modal-overlay hidden">
+    <div class="modal-card report-modal-card">
+      <div class="modal-top-bar">
+        <span class="modal-label">Report Detail</span>
+        <div class="modal-actions">
+          <button class="btn btn-outline btn-sm" onclick="window.print()"><i data-lucide="printer"></i> Print / Save PDF</button>
+          <button class="icon-close-btn" id="closeReportModal"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div id="reportModalBody" class="report-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT SETTINGS MODAL ==================== -->
+  <div id="accountModal" class="modal-overlay hidden">
+    <div class="modal-card account-modal-card">
+      <button class="icon-close-btn float-right" id="closeAccountModal"><i data-lucide="x"></i></button>
+      <div class="account-layout">
+        <aside class="account-sidebar">
+          <h2>Account</h2>
+          <p>Manage your account info.</p>
+          <button class="acc-nav-btn active" data-acctab="profile"><i data-lucide="user-circle"></i> Profile</button>
+          <button class="acc-nav-btn" data-acctab="security"><i data-lucide="shield"></i> Security</button>
+        </aside>
+
+        <div class="account-content">
+          <div id="acc-profile" class="acc-tab active">
+            <h3>Profile details</h3>
+            <div class="acc-row">
+              <span class="acc-lbl">Profile</span>
+              <div class="acc-val-row">
+                <div class="avatar-circle">T</div>
+                <span>CyberSentinel Analyst</span>
+                <button class="text-link">Update profile</button>
+              </div>
+            </div>
+            <div class="acc-row">
+              <span class="acc-lbl">Email addresses</span>
+              <div class="acc-val-col">
+                <div>techack99@gmail.com <span class="badge-muted">Primary</span></div>
+                <button class="text-link">+ Add email address</button>
+              </div>
+            </div>
+            <div class="acc-row">
+              <span class="acc-lbl">Connected accounts</span>
+              <div class="acc-val-col">
+                <button class="text-link">+ Connect account</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="acc-security" class="acc-tab hidden">
+            <h3>Security</h3>
+            <div class="acc-row">
+              <span class="acc-lbl">Password</span>
+              <div class="acc-val-row">
+                <span>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span>
+                <button class="text-link">Update password</button>
+              </div>
+            </div>
+            <div class="acc-row">
+              <span class="acc-lbl">Active devices</span>
+              <div class="device-box">
+                <i data-lucide="monitor"></i>
+                <div>
+                  <div><strong>Windows</strong> <span class="badge-muted">This device</span></div>
+                  <div class="muted-small">Chrome 158.0.0.0</div>
+                  <div class="muted-small">122.161.242.1 (Jammu, India)</div>
+                  <div class="muted-small">Today at 4:29 PM</div>
+                </div>
+              </div>
+            </div>
+            <div class="acc-row">
+              <span class="acc-lbl">Delete account</span>
+              <div>
+                <button class="danger-link">Delete account</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
